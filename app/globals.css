@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/SpaceGrotesk-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("/assets/fonts/JetBrainsMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{color-scheme:dark}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;background:#050607;color:#f2f4f7;font-family:Inter,system-ui,sans-serif}
+::selection{background:#2f5bff;color:#fff}
+:focus-visible{outline:2px solid #8fb0ff;outline-offset:3px;border-radius:4px}
+h1,h2,h3,.font-display{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.font-mono2{font-family:"JetBrains Mono",ui-monospace,monospace}
+table{border-collapse:collapse}th,td{vertical-align:top}
+.premium-bg{background:radial-gradient(900px 520px at 82% 8%,rgba(47,91,255,.20),transparent 60%),radial-gradient(700px 500px at 8% 30%,rgba(120,140,180,.10),transparent 60%),linear-gradient(180deg,#07090c,#050607 55%,#040506)}
+.grid-lines{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
+.outline-text{color:transparent;-webkit-text-stroke:2px rgba(242,244,247,.85)}
+@supports not (-webkit-text-stroke:1px #000){.outline-text{color:rgba(242,244,247,.6)}}
+.orb{position:relative;border-radius:9999px;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(190,205,235,.55) 18%,rgba(47,91,255,.85) 42%,#0a1230 72%,#05070f 100%);box-shadow:0 0 90px rgba(47,91,255,.45),inset -30px -40px 80px rgba(0,0,0,.65),inset 18px 22px 50px rgba(255,255,255,.25);animation:floaty 7s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:-9%;border-radius:9999px;border:1px solid rgba(143,176,255,.35);transform:rotateX(68deg) rotateZ(-18deg)}
+.orb::before{content:"";position:absolute;inset:-18%;border-radius:9999px;border:1px dashed rgba(255,255,255,.14);animation:spinSlow 40s linear infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.marquee{display:flex;max-width:100vw;overflow:hidden;white-space:nowrap}
+.marquee-track{display:flex;flex-shrink:0;gap:3rem;padding-right:3rem;animation:marquee 28s linear infinite}
+@keyframes marquee{to{transform:translateX(-100%)}}
+.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(14px)}
+section h2{font-size:clamp(2.2rem,4.5vw,3.6rem)!important;line-height:1.02!important;font-weight:700!important}
+article{transition:border-color .25s ease,transform .25s ease}
+article:hover{border-color:rgba(143,176,255,.45)!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.loader{position:fixed;inset:0;z-index:100;background:#050607;display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;animation:loaderIn .4s ease}
+.loader-bar{width:220px;height:2px;background:rgba(255,255,255,.12);overflow:hidden}.loader-bar span{display:block;height:100%;background:#2f5bff;transition:width .12s}
+@keyframes loaderIn{from{opacity:0}}
+.hero-line{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroUp{from{opacity:0;transform:translateY(46px)}}
+.reveal-init{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal-init.reveal-in{opacity:1;transform:none}
+.hold-orb{touch-action:none;cursor:pointer}
+.premium-bg{background-image:radial-gradient(900px 500px at 80% 0%,rgba(47,91,255,.18),transparent 60%)}
+
+/* Neural Topology Machine Blueprint */
+.blueprint-section{background:radial-gradient(760px 420px at 78% 8%,rgba(47,91,255,.20),transparent 62%),linear-gradient(rgba(143,176,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,255,.055) 1px,transparent 1px),#05070b;background-size:auto,44px 44px,44px 44px,auto}
+.topology-map{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.topology-map path{fill:none;stroke:rgba(96,145,255,.34);stroke-width:1.4;stroke-dasharray:7 9;animation:topologyFlow 18s linear infinite}
+.topology-map circle{fill:#8fb0ff;filter:drop-shadow(0 0 7px rgba(96,145,255,.95));animation:nodePulse 2.8s ease-in-out infinite}
+@keyframes topologyFlow{to{stroke-dashoffset:-320}}
+@keyframes nodePulse{0%,100%{opacity:.45}50%{opacity:1}}
+.blueprint-readout{display:grid;gap:5px;border-left:1px solid rgba(143,176,255,.5);padding:4px 0 4px 18px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.48)}
+.blueprint-readout strong{font-size:15px;color:#dbe7ff}
+.agent-node{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(143,176,255,.24);background:linear-gradient(145deg,rgba(24,36,66,.72),rgba(7,10,16,.94) 58%);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}
+.agent-node::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(143,176,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,176,255,.05) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(135deg,#000,transparent 72%)}
+.agent-node::after{content:"";position:absolute;left:-45%;top:0;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(143,176,255,.13),transparent);transform:skewX(-18deg);transition:left .7s ease}
+.agent-node:hover{transform:translateY(-7px);border-color:rgba(143,176,255,.72);background:linear-gradient(145deg,rgba(31,50,96,.82),rgba(7,10,16,.96) 62%)}
+.agent-node:hover::after{left:112%}
+.node-port{position:absolute;left:0;top:54px;width:9px;height:9px;border-radius:999px;background:#8fb0ff;box-shadow:0 0 0 5px rgba(47,91,255,.16),0 0 18px rgba(96,145,255,.9)}
+.node-port::after{content:"";position:absolute;left:9px;top:4px;width:58px;height:1px;background:linear-gradient(90deg,rgba(143,176,255,.8),transparent)}
+.node-icon{display:grid;place-items:center;width:46px;height:46px;color:#cfe0ff;background:rgba(47,91,255,.16);border:1px solid rgba(143,176,255,.35);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.node-live{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a7f3d0}
+.node-live i{width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 12px rgba(52,211,153,.95);animation:nodePulse 2.2s ease-in-out infinite}
+.io-block{border-top:1px solid rgba(143,176,255,.22);padding-top:12px;line-height:1.55;color:rgba(255,255,255,.72)}
+.io-block span{display:block;margin-bottom:6px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8fb0ff}
+.io-out{border-color:rgba(52,211,153,.32)}.io-out span{color:#6ee7b7}
+.try-node{display:inline-flex;align-items:center;gap:9px;background:#2f5bff;color:#fff;font-weight:650;padding:12px 18px 12px 22px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,10px 50%);transition:transform .3s ease,background .3s ease,padding .3s ease}
+.try-node svg{transition:transform .3s ease}
+.try-node:hover{background:#4d76ff;transform:translateX(4px);padding-right:24px}
+.try-node:hover svg{transform:translateX(4px)}
+.dashboard-blueprint{border:1px solid rgba(143,176,255,.28);background:#070a10;clip-path:polygon(0 0,calc(100% - 42px) 0,100% 42px,100% 100%,42px 100%,0 calc(100% - 42px))}
+@media(max-width:640px){.agent-node{min-height:0}.blueprint-readout{display:none}.topology-map{opacity:.32}}
