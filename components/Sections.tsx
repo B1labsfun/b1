@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bot, Coins, Cpu, KeyRound, Landmark, ShieldCheck, Workflow } from "lucide-react";
+import GithubIcon from "./GithubIcon";
 import Reveal from "./Reveal";
 import { developer, ecosystem, products, site, stages, token, trustPoints } from "@/lib/content";
 
@@ -142,7 +143,7 @@ export function Footer() {
   const columns = [
     { title: "Platform", links: [{ label: "Agents", href: "#agents" }, { label: "Pricing", href: "#pricing" }, { label: "Roadmap", href: "#roadmap" }] },
     { title: "Build", links: [{ label: "Developers", href: "#developer" }, { label: "SDK", href: "/sdk/b1.js" }, { label: "Launch App", href: site.appUrl }, { label: "FAQ", href: "#faq" }, { label: "Contact", href: "#contact" }] },
-    { title: "Community", links: [{ label: `X ${site.xHandle}`, href: site.xUrl }, { label: `GitHub ${site.githubHandle}`, href: site.githubUrl }] },
+    { title: "Community", links: [{ label: `X ${site.xHandle}`, href: site.xUrl }, { label: "GitHub B1labsfun/b1", href: site.githubUrl }] },
     { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }, { label: "Token notice", href: "/token-notice" }] },
   ];
   return (
@@ -154,6 +155,10 @@ export function Footer() {
             <div>
               <p className="text-sm text-white/70">{site.tagline}</p><p className="mt-2 font-display text-lg font-bold text-white/85">We Build. We Create. We Expand.</p>
             </div>
+          </div>
+          <div className="mt-6 flex gap-3">
+            <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="B1 on GitHub" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-white/80 transition hover:border-accent/60 hover:text-white"><GithubIcon size={19} /></a>
+            <a href={site.xUrl} target="_blank" rel="noopener noreferrer" aria-label="B1 on X" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line font-semibold text-white/80 transition hover:border-accent/60 hover:text-white">X</a>
           </div>
         </div>
         {columns.map((column) => (

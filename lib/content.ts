@@ -7,7 +7,8 @@ export const site = {
   appUrl: "/app",
   xUrl: "https://x.com/B1Labsfun",
   xHandle: "@B1Labsfun",
-  githubUrl: "https://github.com/B1labsfun",
+  githubUrl: "https://github.com/B1labsfun/b1",
+  githubProfileUrl: "https://github.com/B1labsfun",
   githubHandle: "B1labsfun",
 };
 

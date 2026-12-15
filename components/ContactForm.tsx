@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
+import GithubIcon from "./GithubIcon";
 import { site } from "@/lib/content";
 
 export default function ContactForm() {
@@ -47,7 +48,7 @@ export default function ContactForm() {
               X {site.xHandle} <ArrowUpRight size={17} aria-hidden />
             </a>
             <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-3 font-medium text-white transition hover:border-accent/60">
-              GitHub {site.githubHandle} <ArrowUpRight size={17} aria-hidden />
+              <GithubIcon size={18} /> GitHub {site.githubHandle} <ArrowUpRight size={17} aria-hidden />
             </a>
           </div>
           <p className="mt-5 text-sm leading-relaxed text-white/60">Never send passwords, seed phrases or private keys. B1 will never ask for them.</p>
