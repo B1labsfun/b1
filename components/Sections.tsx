@@ -110,7 +110,7 @@ export function Token() {
 export function Footer() {
   const columns = [
     { title: "Platform", links: [{ label: "Agents", href: "#agents" }, { label: "Pricing", href: "#pricing" }, { label: "Roadmap", href: "#roadmap" }] },
-    { title: "Build", links: [{ label: "Developers", href: "#developer" }, { label: "SDK", href: "/sdk/b1.js" }, { label: "Launch App", href: site.appUrl }, { label: "FAQ", href: "#faq" }, { label: "Contact", href: "#contact" }] },
+    { title: "Build", links: [{ label: "Developers", href: "#developer" }, { label: "SDK", href: "/sdk" }, { label: "Launch App", href: site.appUrl }, { label: "FAQ", href: "#faq" }, { label: "Contact", href: "#contact" }] },
     { title: "Community", links: [{ label: `X ${site.xHandle}`, href: site.xUrl }, { label: "GitHub B1labsfun/b1", href: site.githubUrl }] },
     { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }, { label: "Token notice", href: "/token-notice" }] },
   ];

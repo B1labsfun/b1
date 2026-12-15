@@ -221,7 +221,7 @@ export function DevelopersView() {
             <h2 className="font-semibold text-white">B1 SDK</h2>
             <p className="mt-1 text-sm text-white/60">One import, four calls. Your key travels in the x-api-key header.</p>
           </div>
-          <a href="/sdk/b1.js" target="_blank" rel="noreferrer" className="text-sm font-medium text-accent hover:underline">Download b1.js</a>
+          <a href="/sdk" target="_blank" rel="noreferrer" className="text-sm font-medium text-accent hover:underline">Open SDK page</a>
           <Btn variant="ghost" onClick={() => { navigator.clipboard?.writeText(sdkCode).then(() => setCopied("sdk")).catch(() => {}); }}>
             {copied === "sdk" ? "Copied" : "Copy code"}
           </Btn>
