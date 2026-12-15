@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bot, Coins, Cpu, KeyRound, Landmark, ShieldCheck, Workflow } from "lucide-react";
+import { Bot, Coins, Cpu, Landmark, Workflow } from "lucide-react";
 import GithubIcon from "./GithubIcon";
 import Reveal from "./Reveal";
-import { developer, ecosystem, products, site, stages, token, trustPoints } from "@/lib/content";
+import { ecosystem, products, site, stages, token } from "@/lib/content";
+import DeveloperSection from "./DeveloperSection";
 
 const ecoIcons = [Cpu, Bot, Workflow];
 
@@ -82,40 +83,7 @@ export function Products() {
 }
 
 export function Developer() {
-  return (
-    <section id="developer" className="scroll-mt-24 border-y border-line bg-white/[0.015]">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
-        <Reveal>
-          <KeyRound size={28} className="text-[#8fb0ff]" />
-          <p className="mt-6 text-xs uppercase tracking-[0.25em] text-[#8fb0ff]">Developer</p>
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{developer.title}</h2>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/65">{developer.body}</p>
-          <div className="mt-8 flex flex-wrap gap-5">
-            <Link href={site.appUrl} className="inline-flex items-center gap-2 font-medium text-[#8fb0ff] hover:underline">
-              Get an API key <ArrowRight size={18} />
-            </Link>
-            <a href="/sdk/b1.js" className="inline-flex items-center gap-2 font-medium text-white/80 hover:text-white">
-              View the SDK <ArrowRight size={18} />
-            </a>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <pre className="overflow-x-auto rounded-xl border border-line bg-panel p-7 text-sm leading-relaxed text-white/80">{developer.code}</pre>
-        </Reveal>
-      </div>
-      <div className="mx-auto grid max-w-7xl gap-5 px-5 pb-20 sm:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:pb-28">
-        {trustPoints.map((point, i) => (
-          <Reveal key={point.title} delay={i * 0.07} className="h-full">
-            <article className="h-full rounded-xl border border-line bg-panel p-6">
-              <ShieldCheck size={22} className="text-[#8fb0ff]" />
-              <h3 className="mt-4 font-semibold">{point.title}</h3>
-              <p className="mt-2 leading-relaxed text-white/60">{point.body}</p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
+  return <DeveloperSection />;
 }
 
 export function Token() {

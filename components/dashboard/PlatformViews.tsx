@@ -144,11 +144,28 @@ export function PayView() {
 
 type ApiKey = { id: string | number; name: string; prefix?: string; revoked?: boolean; created_at?: string; last_used_at?: string };
 
+const sdkCode = `import { B1 } from "https://b1labsfun.my.id/sdk/b1.js";
+
+const b1 = new B1(process.env.B1_API_KEY);
+
+const { agents } = await b1.agents();
+const routed = await b1.route("Map the market for us");
+const { job } = await b1.compute("inference", "Summarize this brief");
+const { bal } = await b1.balance();`;
+
+const endpoints = [
+  { method: "GET", path: "/api/v1/agents", label: "List specialist agents" },
+  { method: "POST", path: "/api/v1/route", label: "Route a task to a specialist" },
+  { method: "POST", path: "/api/v1/compute", label: "Run a compute job" },
+  { method: "GET", path: "/api/v1/balance", label: "Check credits" },
+];
+
 export function DevelopersView() {
   const { data, err, setErr, loading, reload } = useLoad<{ keys: ApiKey[] }>("/api/keys");
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState("");
   const [freshKey, setFreshKey] = useState("");
+  const [copied, setCopied] = useState("");
 
   async function create() {
     const ok = await act(async () => {
@@ -199,19 +216,32 @@ export function DevelopersView() {
       </Card>
 
       <Card className="mt-4">
-        <h2 className="font-semibold text-white">B1 SDK</h2>
-        <p className="mt-2 text-sm text-white/60">
-          <a href="/sdk/b1.js" target="_blank" rel="noreferrer" className="text-accent hover:underline">Download b1.js</a>
-        </p>
-        <pre className="mt-3 overflow-x-auto rounded-xl bg-black/50 p-4 text-sm text-white/80">{`import B1 from '/sdk/b1.js';
-const b1 = new B1('b1_...');
-await b1.agents();
-await b1.compute('inference', 'hello');`}</pre>
-        <p className="mt-3 text-sm leading-relaxed text-white/70">
-          Endpoints with an x-api-key header: GET /api/v1/agents, POST /api/v1/route with an input field,
-          POST /api/v1/compute with kind and input fields, GET /api/v1/balance.
-          Session APIs: /api/agents, /api/tasks, /api/chat, /api/studio, /api/favorites, /api/workflows, /api/documents, /api/usage.
-          Rate limit 60 requests per minute per IP.
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <h2 className="font-semibold text-white">B1 SDK</h2>
+            <p className="mt-1 text-sm text-white/60">One import, four calls. Your key travels in the x-api-key header.</p>
+          </div>
+          <a href="/sdk/b1.js" target="_blank" rel="noreferrer" className="text-sm font-medium text-accent hover:underline">Download b1.js</a>
+          <Btn variant="ghost" onClick={() => { navigator.clipboard?.writeText(sdkCode).then(() => setCopied("sdk")).catch(() => {}); }}>
+            {copied === "sdk" ? "Copied" : "Copy code"}
+          </Btn>
+        </div>
+        <pre className="font-mono2 mt-4 overflow-x-auto rounded-xl border border-line bg-black/50 p-5 text-sm leading-6 text-white/85">{sdkCode}</pre>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {endpoints.map((e) => (
+            <button key={e.path} type="button" onClick={() => { navigator.clipboard?.writeText(e.path).then(() => setCopied(e.path)).catch(() => {}); }}
+              className="flex items-center gap-3 rounded-xl border border-line bg-black/30 px-4 py-3 text-left transition hover:border-accent/50">
+              <span className="font-mono2 w-12 shrink-0 text-xs font-semibold text-emerald-300">{e.method}</span>
+              <span className="min-w-0">
+                <span className="font-mono2 block truncate text-sm text-white/90">{e.path}</span>
+                <span className="block text-xs text-white/55">{copied === e.path ? "Copied" : e.label}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-white/60">
+          Route takes an input field. Compute takes kind and input fields, with kind set to inference, embedding, batch or benchmark.
+          Rate limit is 60 requests per minute per IP.
         </p>
       </Card>
     </div>

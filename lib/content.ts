@@ -44,8 +44,8 @@ export const products = [
 ];
 
 export const developer = {
-  title: "Build on B1",
-  body: "API keys and an SDK for developers who want B1 agents inside their own product, with the same credits and approvals as the app.",
+  title: "Your product, with agents inside.",
+  body: "A small SDK and four clear endpoints. Route a task to the right specialist, run compute, and check your balance from your own product.",
   code: ["import { B1 } from \"https://b1labsfun.my.id/sdk/b1.js\"", "", "const b1 = new B1(apiKey)", "const routed = await b1.route(\"Map the market for us\")"].join("\n"),
 };
 
