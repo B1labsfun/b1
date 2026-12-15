@@ -9,7 +9,7 @@ const SECRET = process.env.B1_SESSION_SECRET || (process.env.NODE_ENV==='product
 if(!SECRET) console.error('B1_SESSION_SECRET missing: sessions disabled (fail closed)');
 
 let schemaReady = null;
-const SCHEMA_VERSION = '2026-12-15-1';
+const SCHEMA_VERSION = '2026-12-15-2';
 export function ensureSchema() {
   if (!schemaReady) schemaReady = (async () => {
     // Fast path: one query per cold start instead of replaying every DDL
@@ -39,23 +39,23 @@ export function ensureSchema() {
 
 export const AGENTS = [
   { slug:'research-agent', name:'B1 Research Agent', icon:'🔎', category:'Research', credits_estimate:8, model:'pollinations',
-    description:'Researches topics with live web sources and produces structured summaries with citations.',
+    description:'Researches topics with live web sources and produces clear summaries with citations.',
     capabilities:['Web research','Source synthesis','Structured summaries','Fact extraction'],
     tools:['web_search','calculator','summarize_document','extract_structured_data'],
     examples:['Research the latest AI agent infrastructure and summarize it','Compare proof of stake and proof of work'],
-    system_prompt:'You are B1 Research Agent. Answer with clear structure, cite sources given in context by title, never invent facts or URLs. If context is thin, say so.' },
+    system_prompt:'You are B1 Research Agent. Answer naturally and clearly, cite sources given in context by title, never invent facts or URLs. If context is thin, say so.' },
   { slug:'productivity-agent', name:'B1 Productivity Agent', icon:'⚡', category:'Productivity', credits_estimate:5, model:'pollinations',
     description:'Turns messy input into plans, checklists, drafts and summaries of your documents.',
     capabilities:['Planning','Drafting','Document summary','Task breakdown'],
     tools:['read_document','summarize_document','calculator'],
     examples:['Turn these notes into a weekly plan','Summarize my uploaded document into action items'],
-    system_prompt:'You are B1 Productivity Agent. Produce practical, organized output: plans, checklists, drafts. Be concise and actionable.' },
+    system_prompt:'You are B1 Productivity Agent. Produce practical, organized output such as plans and drafts. Be concise and actionable.' },
   { slug:'business-agent', name:'B1 Business Agent', icon:'📈', category:'Business', credits_estimate:6, model:'pollinations',
-    description:'Business analysis, market notes, pricing math and structured decision support.',
+    description:'Business analysis, market notes, pricing math and clear decision support.',
     capabilities:['Market analysis','Pricing calculations','SWOT','Decision memos'],
     tools:['web_search','calculator','extract_structured_data'],
     examples:['Calculate break even for a $19 subscription with $4000 costs','SWOT analysis for a coffee subscription startup'],
-    system_prompt:'You are B1 Business Agent. Give structured business analysis with explicit assumptions. Show calculation steps when numbers are involved.' },
+    system_prompt:'You are B1 Business Agent. Give clear business analysis with explicit assumptions. Explain calculations in plain sentences and verify the arithmetic before answering.' },
   { slug:'developer-agent', name:'B1 Developer Agent', icon:'💻', category:'Developer', credits_estimate:6, model:'pollinations',
     description:'Code explanations, debugging help, architecture notes and technical writing.',
     capabilities:['Code explanation','Debugging','Architecture','Technical docs'],
@@ -75,17 +75,17 @@ export const AGENTS = [
     examples:['Write a launch post for my AI app','Rewrite this email to sound confident'],
     system_prompt:'You are B1 Writing Agent. Write polished, ready to publish copy. Match requested tone, avoid filler, give a headline when useful.' },
   { slug:'data-agent', name:'B1 Data Agent', icon:'📊', category:'Data Analysis', credits_estimate:6, model:'pollinations',
-    description:'Analyzes CSV datasets and documents: stats, patterns, structured extraction and insights.',
+    description:'Analyzes CSV datasets and documents: stats, patterns, extraction and insights.',
     capabilities:['CSV analysis','Dataset summary','Structured extraction','Insights'],
     tools:['analyze_csv','calculator','extract_structured_data','read_document'],
     examples:['Analyze my uploaded CSV and list key insights','Extract totals and averages from this dataset'],
-    system_prompt:'You are B1 Data Agent. Use only numbers given in context, show how each figure was derived, never invent data. Present findings in tables when helpful.' },
+    system_prompt:'You are B1 Data Agent. Use only numbers given in context, show how each figure was derived, never invent data. Explain findings in plain language.' },
   { slug:'workflow-agent', name:'B1 Workflow Agent', icon:'🔀', category:'Automation', credits_estimate:6, model:'pollinations',
     description:'Breaks complex goals into steps, plans automations and coordinates agent handoffs.',
     capabilities:['Task planning','Step breakdown','Automation design','Agent handoff plans'],
     tools:['calculator','web_search'],
     examples:['Plan a workflow: research, analyze, then write a report','Break this launch goal into weekly steps'],
-    system_prompt:'You are B1 Workflow Agent. Produce a numbered step plan with owner agent per step, inputs, outputs and checkpoints. Keep it executable.' },
+    system_prompt:'You are B1 Workflow Agent. Produce a clear step by step plan with the owner agent, inputs, outputs and checkpoints for each step. Keep it executable.' },
 ];
 export const TOOL_REGISTRY = ['web_search','read_document','summarize_document','extract_structured_data','calculator','analyze_csv'];
 
@@ -280,6 +280,42 @@ export function analyzeCSV(text) {
   return { rows: rows.length, columns, summary: rows.length + ' rows, ' + headers.length + ' columns: ' + headers.join(', ') };
 }
 
+
+// Shared answer style for every B1 agent, custom agent, workflow step and
+// Metal inference call. Keep answers natural and human. Heavy formatting is
+// only used when the user explicitly asks for code, a table or a formula.
+export const NATURAL_STYLE = [
+  'Write like a thoughtful human, in the same language as the user.',
+  'Use plain paragraphs and simple sentences. Get to the answer first, then explain only what helps.',
+  'Do not use markdown headings, bold or italic markers, emoji, decorative bullets, horizontal rules, LaTeX, or formula notation unless the user explicitly asks for code, a table, markdown, or a formula.',
+  'Avoid excessive symbols and section labels. A short plain list is fine only when it genuinely makes steps easier to follow.',
+  'For calculations, write the arithmetic in ordinary words and numbers, state assumptions simply, and double check every result before answering.',
+  'Sound natural and direct, never like a template or a report generator.'
+].join(' ');
+const wantsRichFormat = user => /\b(code|table|markdown|latex|formula|spreadsheet|csv|json|yaml|xml|sql)\b|```/i.test(String(user||''));
+export function naturalizeAnswer(text, user) {
+  let out = String(text || '');
+  if (wantsRichFormat(user)) return out.trim();
+  out = out
+    .replace(/\\\[([\s\S]*?)\\\]/g, '$1')
+    .replace(/\\\(([\s\S]*?)\\\)/g, '$1')
+    .replace(/\\(?:text|mathrm|mathbf|textit)\{([^{}]*)\}/g, '$1')
+    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1 divided by $2')
+    .replace(/\\[a-zA-Z]+/g, ' ')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/^\s*(?:[-*_]\s*){3,}$/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/(?<!\w)\*([^*\n]+)\*(?!\w)/g, '$1')
+    .replace(/^\s*(?:[🔹🔸📌✅❌⚠️👉➡️•·▪▸►]+)\s*/gmu, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return out;
+}
+const withNaturalStyle = system => `${String(system || 'You are a helpful B1 agent.').slice(0, 5200)}\n\n${NATURAL_STYLE}`;
+
 // ---------- AI provider ----------
 // Resilient chain: OpenRouter free models (verified live list) with retry on
 // 429/5xx, then Pollinations models with backoff. One provider/model hitting
@@ -291,12 +327,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function aiAttempt(url, headers, model, system, user, timeoutMs) {
   const r = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(timeoutMs),
     headers: { 'Content-Type': 'application/json', ...headers },
-    body: JSON.stringify({ model, max_tokens: 1500, messages: [
-      { role: 'system', content: String(system).slice(0, 6000) },
+    body: JSON.stringify({ model, max_tokens: 3000, messages: [
+      { role: 'system', content: withNaturalStyle(system) },
       { role: 'user', content: String(user).slice(0, 12000) }] }) });
   const j = await r.json().catch(() => null);
   const text = j?.choices?.[0]?.message?.content?.trim();
-  if (r.ok && text) return { text, model: j.model || model,
+  if (r.ok && text) return { text: naturalizeAnswer(text, user), model: j.model || model,
     inputTokens: j.usage?.prompt_tokens || Math.ceil((system.length + user.length) / 4),
     outputTokens: j.usage?.completion_tokens || Math.ceil(text.length / 4) };
   const retryAfter = Math.min(8000, (parseFloat(r.headers.get('retry-after')) || 0) * 1000);
@@ -345,8 +381,8 @@ export async function callAIStream(system,user,onToken){
     try{
       const r=await fetch(route.url,{method:'POST',signal:AbortSignal.timeout(40000),
         headers:{'Content-Type':'application/json',...route.headers},
-        body:JSON.stringify({model:route.model,stream:true,max_tokens:1500,messages:[
-          {role:'system',content:String(system).slice(0,6000)},
+        body:JSON.stringify({model:route.model,stream:true,max_tokens:3000,messages:[
+          {role:'system',content:withNaturalStyle(system)},
           {role:'user',content:String(user).slice(0,12000)}]})});
       if(!r.ok||!r.body) throw new Error('stream HTTP '+r.status);
       const reader=r.body.getReader(),dec=new TextDecoder();let buf='',full='';
